@@ -17,11 +17,11 @@ import {
   WifiOff,
 } from 'lucide-react';
 
-const REPO = 'https://github.com/sulav789/BimaSaathi';
+const REPO = 'https://github.com/sulav789/BimaSathi';
 export const LINKS = {
   apk: `${REPO}/releases/latest`,
   releases: `${REPO}/releases`,
-  web: 'https://bimaasathi.vercel.app/',
+  web: 'https://bswebapp.vercel.app/',
   repo: REPO,
   instagram: 'https://www.instagram.com/5u14v/',
   x: 'https://x.com/sulavt47_',
