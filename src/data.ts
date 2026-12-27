@@ -17,6 +17,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 
+
 const REPO = 'https://github.com/sulav789/BimaSathi';
 export const LINKS = {
   apk: `${REPO}/releases/latest`,
