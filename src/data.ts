@@ -38,6 +38,7 @@ export const SHOTS = [
   '/2.png',
   '/3.png',
   '/4.png',
+  '/5.jpg',
 ];
 
 export const TRUST_ITEMS = [
