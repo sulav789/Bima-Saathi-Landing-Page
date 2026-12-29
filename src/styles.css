@@ -915,14 +915,16 @@ a { color: inherit; }
 .shots-sec { padding-inline: 0; }
 .shots {
   display: flex;
-  gap: 24px;
+  justify-content: safe center;
+  gap: 20px;
   overflow-x: auto;
-  padding: 40px max(24px, calc((100vw - 1092px) / 2)) 24px;
+  padding: 40px 24px 24px;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 .shots::-webkit-scrollbar { display: none; }
 .shots > div { scroll-snap-align: center; flex: none; }
+.shots .phone { width: 224px; }
 
 /* FAQ */
 .faqs { margin-top: 32px; display: grid; gap: 10px; }

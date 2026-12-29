@@ -116,7 +116,7 @@ export default function App() {
               <img src="/logo.png" alt="" width={30} height={30} />
               <span>BimaSaathi</span>
             </a>
-            <span className="ver-pill">Offline · v1.0</span>
+            <span className="ver-pill">Offline · v1.1</span>
             <nav aria-label="Sections">
               {NAV.map(([h, l]) => (
                 <a key={h} href={h} onClick={nav(h)}>{l}</a>
@@ -249,7 +249,7 @@ export default function App() {
               </div>
 
               <div className="stage-center">
-                <Phone src={SHOTS[0]} alt="BimaSaathi dashboard screen" eager />
+                <Phone src="/1.png" alt="BimaSaathi dashboard screen" eager />
               </div>
 
               <div className="stage-card stage-right" aria-hidden="true">
@@ -507,9 +507,9 @@ export default function App() {
 
         {/* SCREENSHOTS */}
         <section id="screens" className="section shots-sec">
-          <div className="wrap">
+          <div className="wrap center">
             <Reveal><p className="eyebrow">Screenshots</p></Reveal>
-            <Words text="See it in action" accent={['action']} />
+            <Words text="See it in action" accent={['action']} className="center" />
           </div>
           <div className="shots">
             {SHOTS.map((s, i) => (
