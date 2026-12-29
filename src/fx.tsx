@@ -33,7 +33,7 @@ export function Words({ text, as: Tag = 'h2', accent = [], className = '', delay
       {text.split(' ').map((w, i) => (
         <span key={i} aria-hidden="true"><span className="w">
           <motion.span
-            className={`wi${accent.includes(w.replace(/[.,]/g, '')) ? ' grad' : ''}`}
+            className={`wi${accent.includes(w.replace(/[.,?]/g, '')) ? ' grad' : ''}`}
             initial={{ y: '115%', opacity: 0 }}
             animate={inView ? { y: 0, opacity: 1 } : undefined}
             transition={{ duration: 0.7, delay: delay + i * 0.055, ease }}

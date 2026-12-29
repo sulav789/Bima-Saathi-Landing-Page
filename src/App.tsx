@@ -24,11 +24,12 @@ import {
   WifiOff,
   X as Close,
 } from 'lucide-react';
-import { CAPABILITIES, EXTRAS, FAQ, LINKS, SHOTS, STATS, STEPS, TRUST_ITEMS } from './data';
+import { CAPABILITIES, EXTRAS, FAQ, LINKS, SHOTS, STATS, STEPS, TRUST_ITEMS, WHATS_NEW } from './data';
 import { Counter, Reveal, Words, goTo, spotlight, useSmoothScroll } from './fx';
 
 const NAV = [
   ['#features', 'Features'],
+  ['#whats-new', "What's new"],
   ['#how', 'How it works'],
   ['#screens', 'Screenshots'],
   ['#faq', 'FAQ'],
@@ -171,15 +172,15 @@ export default function App() {
 
           <div className="wrap hero-center">
             <motion.a
-              href="#features"
-              onClick={nav('#features')}
+              href="#whats-new"
+              onClick={nav('#whats-new')}
               className="announce"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
               <i aria-hidden="true" />
-              <span>Works offline · English &amp; Nepali</span>
+              <span>New theme &amp; major update · See what&apos;s new</span>
               <ArrowRight size={14} aria-hidden />
             </motion.a>
 
@@ -432,6 +433,43 @@ export default function App() {
           </div>
         </div>
 
+        {/* WHAT'S NEW */}
+        <section id="whats-new" className="wrap section">
+          <div className="sec-head center">
+            <Reveal><p className="eyebrow">Release update</p></Reveal>
+            <Words text="What's new?" accent={['new']} className="center" />
+            <Reveal delay={0.15}>
+              <p className="sec-sub">A refreshed Obsidian &amp; Jade look, smarter navigation, stronger PIN security, and more ways to review your clients.</p>
+            </Reveal>
+          </div>
+
+          <div className="news-grid">
+            {WHATS_NEW.map((group, gi) => (
+              <Reveal
+                key={group.id}
+                className={group.span === 'wide' ? 'news-span-wide' : 'news-span-half'}
+                delay={gi * 0.06}
+              >
+                <article className={`news-card tone-${group.tone}`} onPointerMove={spotlight}>
+                  <div className="news-head">
+                    <span className="news-icon" aria-hidden="true"><group.icon size={18} /></span>
+                    <h3>{group.title}</h3>
+                    <span className="news-count">{group.items.length}</span>
+                  </div>
+                  <ul className="news-list">
+                    {group.items.map((item) => (
+                      <li key={item}>
+                        <span className="news-check" aria-hidden="true"><Check size={14} /></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* STATS / WHY */}
         <section className="wrap why">
           <Words text="Agents have to remember who owes what, and when." accent={['who', 'owes', 'what,']} />
@@ -528,6 +566,7 @@ export default function App() {
             <div className="foot-col">
               <h4>Product</h4>
               <a href="#features" onClick={nav('#features')}>Features</a>
+              <a href="#whats-new" onClick={nav('#whats-new')}>What&apos;s new</a>
               <a href="#how" onClick={nav('#how')}>How it works</a>
               <a href="#screens" onClick={nav('#screens')}>Screenshots</a>
               <a href="#faq" onClick={nav('#faq')}>FAQ</a>
